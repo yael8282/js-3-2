@@ -2,7 +2,9 @@
 const word = "apple";
 let hiddenWord = "";
 let numberOfTries = 0;
+let startDate;
 function start() {
+    startDate=new Date();
     hiddenWord = "_".repeat(word.length);
     render();
 }
@@ -29,9 +31,9 @@ function render() {
         renderKeyboard();
     }
     else if (hiddenWord != word && numberOfTries >= 7)
-        document.body.innerHTML += `<h1>נפסלת במשחק, המילה היא: ${word}</h1>`;
+        document.body.innerHTML += `<h1>נפסלת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
     else
-        document.body.innerHTML += `<h1>כל הכבוד! נצחת במשחק, המילה היא: ${word}</h1>`;
+        document.body.innerHTML += `<h1>כל הכבוד! נצחת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
 }
 function chooseLetter(letter) {
     const lowWord = word.toLowerCase();
@@ -50,5 +52,38 @@ function chooseLetter(letter) {
         }
     }
     render();
+}
+const MILLISECONDS_IN_SECOND = 1000;
+
+function secondsFromDate(date){
+    const now = new Date();
+    const difference = now - date;
+    return Math.floor(difference / MILLISECONDS_IN_SECOND);
+}
+const SECONDS_IN_MINUTE = 60;
+function formatDuration(seconds){
+    const minutes = Math.floor(seconds / SECONDS_IN_MINUTE);
+    const remainingSeconds = seconds % SECONDS_IN_MINUTE;
+    let result = "";
+    if (minutes == 1)
+        result = "דקה";
+    else if (minutes > 1)
+        result = minutes + " דקות";
+
+    if (remainingSeconds == 1) {
+        if (result != "")
+            result += " ו-";
+        result += "שנייה";
+    }
+    else if (remainingSeconds > 1) {
+        if (result != "")
+            result += " ו-";
+        result += remainingSeconds + " שניות";
+    }
+
+    if (result == "")
+        result = "0 שניות";
+
+    return result;
 }
 start();
