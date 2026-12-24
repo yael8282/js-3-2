@@ -21,20 +21,20 @@ function start() {
     render();
 }
 function renderWord() {
-    document.body.innerHTML += `<p>${hiddenWord.split("").join(" ")}</p>`;
+    document.body.innerHTML += `<p class="word">${hiddenWord.split("").join(" ")}</p>`;
 }
 function renderImage() {
-    document.body.innerHTML += `<img src="images/${numberOfTries}.svg">`;
+    document.body.innerHTML += `<img class="gallows" src="images/${numberOfTries}.svg">`;
 }
 function renderKeyboard() {
     let btns = "";
 
-    for (let i = 'z'.charCodeAt(0); i >= 'a'.charCodeAt(0); i--) {
+    for (let i = 'a'.charCodeAt(0); i <= 'z'.charCodeAt(0); i++) {
         const letter = String.fromCharCode(i);
 
         const disabled = guessedLetters.includes(letter) ? "disabled" : "";
 
-        const btn = `<button ${disabled} onclick="chooseLetter('${letter}')">${letter}</button>`;
+        const btn = `<button class="key" ${disabled} onclick="chooseLetter('${letter}')">${letter}</button>`;
 
         btns += btn;
     }
@@ -52,17 +52,17 @@ function render() {
     }
     else if (hiddenWord != word && numberOfTries >= 7) {
         document.body.innerHTML +=
-            `<h1>נפסלת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
+            `<h2 class="result lose">נפסלת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h2>`;
 
         document.body.innerHTML +=
-            `<button onclick="start()">משחק חדש</button>`;
+            `<button class="new-game" onclick="start()">משחק חדש</button>`;
     }
     else {
         document.body.innerHTML +=
-            `<h1>כל הכבוד! ניצחת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
+            `<h2 class="result win">כל הכבוד! ניצחת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h2>`;
 
         document.body.innerHTML +=
-            `<button onclick="start()">משחק חדש</button>`;
+            `<button class="new-game" onclick="start()">משחק חדש</button>`;
     }
 }
 function chooseLetter(letter) {
