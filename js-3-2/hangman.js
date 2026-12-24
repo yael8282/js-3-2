@@ -1,10 +1,22 @@
 // ב
-const word = "apple";
+const words = ["apple", "banana", "orange", "grape", "melon",
+               "peach", "cherry", "lemon", "mango", "kiwi"];
+let word="";
 let hiddenWord = "";
+let guessedLetters =[];
 let numberOfTries = 0;
 let startDate;
 function start() {
-    startDate=new Date();
+    if (words.length == 0) {
+        document.body.innerHTML = "<h1>נגמרו המילים!</h1>";
+        return;
+    }
+    numberOfTries = 0;
+    guessedLetters = [];
+    startDate = new Date();
+    let randomIndex = Math.floor(Math.random() * words.length);
+    word = words[randomIndex];
+    words.splice(randomIndex, 1);
     hiddenWord = "_".repeat(word.length);
     render();
 }
@@ -16,28 +28,48 @@ function renderImage() {
 }
 function renderKeyboard() {
     let btns = "";
+
     for (let i = 'z'.charCodeAt(0); i >= 'a'.charCodeAt(0); i--) {
         const letter = String.fromCharCode(i);
-        const btn = `<button onclick="chooseLetter('${letter}')">${letter}</button>`;
+
+        const disabled = guessedLetters.includes(letter) ? "disabled" : "";
+
+        const btn = `<button ${disabled} onclick="chooseLetter('${letter}')">${letter}</button>`;
+
         btns += btn;
     }
+
     document.body.innerHTML += btns;
 }
 function render() {
     document.body.innerHTML = '';
+
     renderImage();
+
     if (hiddenWord != word && numberOfTries < 7) {
         renderWord();
         renderKeyboard();
     }
-    else if (hiddenWord != word && numberOfTries >= 7)
-        document.body.innerHTML += `<h1>נפסלת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
-    else
-        document.body.innerHTML += `<h1>כל הכבוד! נצחת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
+    else if (hiddenWord != word && numberOfTries >= 7) {
+        document.body.innerHTML +=
+            `<h1>נפסלת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
+
+        document.body.innerHTML +=
+            `<button onclick="start()">משחק חדש</button>`;
+    }
+    else {
+        document.body.innerHTML +=
+            `<h1>כל הכבוד! ניצחת במשחק, המילה היא: ${word}. משך המשחק: ${formatDuration(secondsFromDate(startDate))}</h1>`;
+
+        document.body.innerHTML +=
+            `<button onclick="start()">משחק חדש</button>`;
+    }
 }
 function chooseLetter(letter) {
     const lowWord = word.toLowerCase();
     const lowLetter = letter.toLowerCase();
+
+    guessedLetters.push(lowLetter);
 
     if (!lowWord.includes(lowLetter)) {
         numberOfTries++;
@@ -51,6 +83,7 @@ function chooseLetter(letter) {
             }
         }
     }
+
     render();
 }
 const MILLISECONDS_IN_SECOND = 1000;
